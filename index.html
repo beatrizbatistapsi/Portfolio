@@ -11,22 +11,30 @@
     </script>
     <script>
       function gtag_report_conversion(url) {
+        var done = false;
         var callback = function () {
+          if (done) return;
+          done = true;
           if (typeof(url) != 'undefined') { window.location = url; }
         };
-        gtag('event', 'conversion', {
-          'send_to': 'AW-17302015024/z6KvCP_LqOkaELCYn7pA',
-          'event_callback': callback
-        });
+        // Se o Google Ads não responder (bloqueador de anúncio, internet lenta),
+        // o WhatsApp abre mesmo assim em no máximo 1 segundo.
+        setTimeout(callback, 1000);
+        try {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-17302015024/z6KvCP_LqOkaELCYn7pA',
+            'event_callback': callback,
+            'event_timeout': 1000
+          });
+        } catch (e) { callback(); }
         return false;
       }
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beatriz Batista | Psicologia Perinatal</title>
-    <meta name="description" content="Acolhimento e cuidado psicológico especializado para gestantes, puérperas e mães. Psicóloga clínica e perinatal.">
+    <title>Psicóloga Perinatal Online | Beatriz Batista</title>
+    <meta name="description" content="Psicóloga perinatal online para gestação, pós-parto e perda gestacional. Terapia (TCC) por vídeo, atendimento particular. CRP 06/194459.">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/feather-icons"></script>
     <style>
         :root {
             --primary: #c9a96e; /* Soft Gold */
@@ -133,6 +141,9 @@
         .hero-title i { font-style:italic; color:var(--primary); }
         .hero-text p { font-size:clamp(1.08rem,0.45vw + 0.95rem,1.38rem); color:#4a4a4a; margin-bottom:2.25rem; font-weight:400; line-height:1.42; letter-spacing:0.015em; animation:fadeInUp 1s ease 0.2s both; text-wrap:pretty; max-width:36ch; }
         .hero-image-wrap { display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+        .hero-text p.hero-note { font-size:0.86rem; color:var(--text-light); margin:0.9rem 0 1.25rem; max-width:40ch; line-height:1.45; animation:fadeInUp 1s ease 0.3s both; }
+        .hero-proof { list-style:none; display:flex; flex-wrap:wrap; gap:0.4rem; padding:0; margin:0; max-width:44ch; animation:fadeInUp 1s ease 0.35s both; }
+        .hero-proof li { font-size:0.74rem; font-weight:700; letter-spacing:0.04em; color:var(--text); background:rgba(201,169,110,0.12); border:1px solid rgba(201,169,110,0.35); border-radius:999px; padding:0.32rem 0.7rem; line-height:1.3; }
         .hero-credential { display:flex; flex-direction:column; align-items:center; gap:0.35rem; text-align:center; max-width:32ch; animation:fadeInUp 1s ease 0.3s both; }
         .hero-credential-main { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1rem,0.35vw + 0.92rem,1.22rem); color:var(--text); font-weight:500; letter-spacing:0.015em; line-height:1.35; }
         .hero-credential-dot { width:5px; height:5px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 3px rgba(201,169,110,0.16); margin:0.25rem 0; }
@@ -325,6 +336,8 @@
             .hero-title { font-size:clamp(1.75rem,5vw + 0.85rem,2.85rem); }
             .hero-title-main, .hero-title-accent { text-align:center; margin-inline:auto; }
             .hero-text p { margin-inline:auto; max-width:min(32em,100%); }
+            .hero-proof { justify-content:center; margin-inline:auto; }
+            .hero-text p.hero-note { margin-inline:auto; }
             .hero-image { width:min(75vw, 380px); height:auto; aspect-ratio:1; clip-path:none; -webkit-clip-path:none; border-radius:50%; order:-1; margin:0 auto; filter:drop-shadow(0 12px 28px rgba(58,48,44,0.1)); }
             .hero-image img { object-position:center 18%; }
             .help-split { grid-template-columns:1fr; }
@@ -425,18 +438,25 @@
         <section class="hero-split">
         <div class="hero-text">
             <h1 class="hero-title">
-                <span class="hero-title-main">Cuidando de você em <i>todas</i> as etapas da</span>
-                <span class="hero-title-accent">MATERNIDADE</span>
+                <span class="hero-title-main">Psicóloga perinatal online para a gestação e o</span>
+                <span class="hero-title-accent">PÓS-PARTO</span>
             </h1>
-            <p>Porque cuidar de quem cuida também é essencial.</p>
-            <a href="https://wa.me/19984099345?text=Ol%C3%A1%20Beatriz!%20Quero%20agendar%20uma%20primeira%20sess%C3%A3o%20de%20atendimento%20psicol%C3%B3gico%20perinatal." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp" id="contato"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero fazer minha primeira sessão</a>
+            <p>Terapia para quando a maternidade pesa mais do que te contaram, incluindo a perda gestacional. Por vídeo, de qualquer lugar do Brasil ou do mundo.</p>
+            <a href="https://wa.me/5519984099345?text=Oi%2C%20Beatriz!%20Vim%20pelo%20seu%20site%20e%20queria%20entender%20como%20funciona%20a%20terapia." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp" id="contato"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Conversar no WhatsApp</a>
+            <p class="hero-note">Você fala direto comigo. Atendimento particular, com nota fiscal para reembolso.</p>
+            <ul class="hero-proof" aria-label="Formação">
+                <li>CRP 06/194459</li>
+                <li>Especialista em TCC</li>
+                <li>Especialista em Saúde Mental Perinatal</li>
+                <li>Especializanda em Neuropsicologia pelo HC&#8209;FMUSP</li>
+            </ul>
         </div>
         <div class="hero-image-wrap">
             <div class="hero-image">
-                <img src="/hero-beatriz.png" alt="Beatriz Batista">
+                <img src="/hero-beatriz.webp" alt="Beatriz Batista, psicóloga perinatal" width="678" height="1024" fetchpriority="high">
             </div>
             <div class="hero-credential">
-                <span class="hero-credential-main">Psicóloga Perinatal especializada</span>
+                <span class="hero-credential-main">Psicóloga clínica e perinatal</span>
                 <span class="hero-credential-dot" aria-hidden="true"></span>
                 <span class="hero-credential-sub">Atendimento online no Brasil e no mundo</span>
             </div>
@@ -468,16 +488,8 @@
         </div>
         <div class="cards-grid5">
              <div class="card-box">
-                <div class="card-box-icon" aria-hidden="true">
-                    <svg class="card-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 3.5h6a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19V5A1.5 1.5 0 0 1 9 3.5Z"/>
-                        <rect x="10.25" y="6" width="3.5" height="8" rx="0.65" fill="rgba(201,169,110,0.12)" stroke="currentColor"/>
-                        <line x1="11.1" y1="8" x2="12.9" y2="8" stroke-width="1.2"/>
-                        <line x1="11.1" y1="10.8" x2="12.9" y2="10.8" stroke-width="1.2"/>
-                        <path d="M11 21.5h2" stroke-width="1.5"/>
-                    </svg>
-                </div>
-                <p>Dificuldade de <b>engravidar</b> e tratamento de <b>infertilidade</b>.</p>
+                <div class="card-box-icon"><i data-feather="cloud"></i></div>
+                <p><b>Depressão pós-parto</b> e dificuldades emocionais no puerpério.</p>
              </div>
              <div class="card-box">
                 <div class="card-box-icon"><i data-feather="cloud-rain"></i></div>
@@ -492,12 +504,20 @@
                 <p>Desafios do <b>puerpério</b>, perda de identidade e retorno ao mercado de trabalho.</p>
              </div>
              <div class="card-box">
-                <div class="card-box-icon"><i data-feather="users"></i></div>
-                <p><b>Conflitos conjugais</b> após a chegada do bebê.</p>
+                <div class="card-box-icon" aria-hidden="true">
+                    <svg class="card-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3.5h6a1.5 1.5 0 0 1 1.5 1.5v14a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19V5A1.5 1.5 0 0 1 9 3.5Z"/>
+                        <rect x="10.25" y="6" width="3.5" height="8" rx="0.65" fill="rgba(201,169,110,0.12)" stroke="currentColor"/>
+                        <line x1="11.1" y1="8" x2="12.9" y2="8" stroke-width="1.2"/>
+                        <line x1="11.1" y1="10.8" x2="12.9" y2="10.8" stroke-width="1.2"/>
+                        <path d="M11 21.5h2" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <p>Dificuldade de <b>engravidar</b> e tratamento de <b>infertilidade</b>.</p>
              </div>
              <div class="card-box">
-                <div class="card-box-icon"><i data-feather="cloud"></i></div>
-                <p><b>Depressão pós-parto</b> e dificuldades emocionais no puerpério.</p>
+                <div class="card-box-icon"><i data-feather="users"></i></div>
+                <p><b>Conflitos conjugais</b> após a chegada do bebê.</p>
              </div>
         </div>
     </section>
@@ -534,7 +554,7 @@
             <div class="service-card">
                 <div class="icon"><i data-feather="heart" style="width:100%;height:100%;"></i></div>
                 <h3>TCC</h3>
-                <p>Uma abordagem <b>colaborativa e acolhedora</b>, com intervenções <b>validadas cientificamente</b> que unem ciência e cuidado para gerar mudanças reais no seu dia a dia.</p>
+                <p>Uma abordagem <b>colaborativa e acolhedora</b>, com intervenções <b>validadas cientificamente</b> e pensadas para o seu dia a dia.</p>
             </div>
             <div class="service-card">
                 <div class="icon"><i data-feather="shield" style="width:100%;height:100%;"></i></div>
@@ -568,7 +588,7 @@
                 <div class="process-step">
                     <div class="process-step-num" data-step="4"><i data-feather="trending-up"></i></div>
                     <h4>Acompanhamento contínuo</h4>
-                    <p>Construímos juntas um processo único, com <b>encontros semanais</b>. Essa é a frequência ideal para um acompanhamento efetivo e resultados consistentes.</p>
+                    <p>Construímos juntas um processo único, com <b>encontros semanais</b>. É essa frequência que dá continuidade ao processo.</p>
                 </div>
             </div>
         </div>
@@ -592,7 +612,7 @@
     <!-- EU TE AJUDO A -->
     <section class="section section--wave-next" id="eu-ajudo">
         <div class="section-header reveal">
-            <span class="eyebrow">O que vamos transformar</span>
+            <span class="eyebrow">No que a terapia pode te ajudar</span>
             <h2 class="section-heading">Eu te ajudo a</h2>
         </div>
         <div class="help-split">
@@ -604,11 +624,11 @@
                     <p class="help-card-text">Reconhecer e tratar sintomas de <b>depressão pós-parto</b></p>
                 </article>
                 <article class="help-card">
-                    <p class="help-card-text"><b>Resignificar</b> experiências traumáticas e crenças disfuncionais</p>
+                    <p class="help-card-text"><b>Ressignificar</b> experiências traumáticas e crenças disfuncionais</p>
                 </article>
             </div>
             <div class="help-image">
-                <img src="/eu-ajudo-beatriz.png" alt="Beatriz Batista — psicóloga clínica e perinatal" width="800" height="1100" loading="lazy" decoding="async">
+                <img src="/eu-ajudo-beatriz.webp" alt="Beatriz Batista — psicóloga clínica e perinatal" width="800" height="1100" loading="lazy" decoding="async">
             </div>
             <div class="help-list text-left">
                 <article class="help-card">
@@ -623,7 +643,7 @@
             </div>
         </div>
         <div class="help-cta">
-            <a href="https://wa.me/19984099345?text=Ol%C3%A1%20Beatriz!%20Quero%20agendar%20uma%20primeira%20sess%C3%A3o%20de%20atendimento%20psicol%C3%B3gico%20perinatal." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse suporte</a>
+            <a href="https://wa.me/5519984099345?text=Oi%2C%20Beatriz!%20Vim%20pelo%20seu%20site%20e%20queria%20entender%20como%20funciona%20a%20terapia." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Conversar no WhatsApp</a>
         </div>
     </section>
 
@@ -686,13 +706,17 @@
                         <span class="about-icon" aria-hidden="true"><i data-feather="heart"></i></span>
                         <span class="about-text-p-inner">Acredito que a <i>maternidade</i> é uma experiência de imensa transformação, e meu trabalho é oferecer um <b>espaço seguro</b> para que essa etapa da vida seja vivida com mais <b>leveza, força e consciência</b>.</span>
                     </p>
+                    <p class="about-text-p">
+                        <span class="about-icon" aria-hidden="true"><i data-feather="cpu"></i></span>
+                        <span class="about-text-p-inner">E por que <b>neuropsicologia</b>? Porque gestação e puerpério também mexem com <b>sono, memória e atenção</b>. Aquela sensação de "não sou mais a mesma" tem explicação, e ela entra no nosso trabalho.</span>
+                    </p>
                 </div>
                 <div>
-                    <a href="https://wa.me/19984099345?text=Ol%C3%A1%20Beatriz!%20Quero%20agendar%20uma%20primeira%20sess%C3%A3o%20de%20atendimento%20psicol%C3%B3gico%20perinatal." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><i data-feather="calendar"></i> Agende sua sessão</a>
+                    <a href="https://wa.me/5519984099345?text=Oi%2C%20Beatriz!%20Vim%20pelo%20seu%20site%20e%20queria%20entender%20como%20funciona%20a%20terapia." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><i data-feather="message-circle"></i> Conversar no WhatsApp</a>
                 </div>
             </div>
             <div class="about-media">
-                <img src="/quem-sou-beatriz.png" alt="Beatriz Batista — psicóloga clínica e perinatal" width="900" height="1200" loading="lazy" decoding="async">
+                <img src="/quem-sou-beatriz.webp" alt="Beatriz Batista — psicóloga clínica e perinatal" width="900" height="1200" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -707,11 +731,11 @@
         <div class="faq-list">
             <details class="faq-item">
                 <summary>Como funcionam as sessões online?<span class="faq-icon" aria-hidden="true"></span></summary>
-                <p class="faq-answer">Os atendimentos acontecem por videochamada em plataforma segura, com a mesma qualidade, sigilo e eficácia comprovada da terapia presencial. Você só precisa de um lugar tranquilo e uma boa conexão.</p>
+                <p class="faq-answer">Os atendimentos acontecem por videochamada em plataforma segura, com o mesmo sigilo e as mesmas normas éticas do atendimento presencial. A terapia online tem respaldo em pesquisa e é regulamentada pelo CFP. Você só precisa de um lugar tranquilo e uma boa conexão.</p>
             </details>
             <details class="faq-item">
                 <summary>Qual a duração e a frequência das sessões?<span class="faq-icon" aria-hidden="true"></span></summary>
-                <p class="faq-answer">Cada sessão tem <b>50 minutos</b> e acontece <b>semanalmente</b>. A frequência semanal é fundamental para a continuidade do processo terapêutico, garantindo um acompanhamento efetivo e resultados consistentes ao longo do tempo.</p>
+                <p class="faq-answer">Cada sessão tem <b>50 minutos</b> e acontece <b>semanalmente</b>. A frequência semanal é o que dá continuidade ao processo terapêutico.</p>
             </details>
             <details class="faq-item">
                 <summary>Atende convênios? Como funciona o pagamento?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -739,7 +763,7 @@
             <p class="cta-subtitle">Será um prazer te acompanhar nesse processo!</p>
             <p class="cta-whisper">Você não precisa atravessar isso sozinha.</p>
             <div class="cta-actions">
-                <a href="https://wa.me/19984099345?text=Ol%C3%A1%20Beatriz!%20Quero%20agendar%20uma%20primeira%20sess%C3%A3o%20de%20atendimento%20psicol%C3%B3gico%20perinatal." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Fale comigo</a>
+                <a href="https://wa.me/5519984099345?text=Oi%2C%20Beatriz!%20Vim%20pelo%20seu%20site%20e%20queria%20entender%20como%20funciona%20a%20terapia." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="btn btn-wpp"><svg class="icon-wpp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Conversar no WhatsApp</a>
             </div>
             <div class="social-row" style="margin-top:1.75rem;">
                 <a href="https://www.instagram.com/psibeatrizbatista/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
@@ -749,7 +773,7 @@
         </div>
     </section>
 
-    <a href="https://wa.me/19984099345?text=Ol%C3%A1%20Beatriz!%20Quero%20agendar%20uma%20primeira%20sess%C3%A3o%20de%20atendimento%20psicol%C3%B3gico%20perinatal." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="wpp-fab" aria-label="Fale pelo WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    <a href="https://wa.me/5519984099345?text=Oi%2C%20Beatriz!%20Vim%20pelo%20seu%20site%20e%20queria%20entender%20como%20funciona%20a%20terapia." onclick="return gtag_report_conversion(this.href);" target="_blank" rel="noopener" class="wpp-fab" aria-label="Fale pelo WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
     <footer id="rodape">
         <a href="#" class="footer-logo">Beatriz Batista</a>
@@ -763,6 +787,7 @@
         </div>
     </footer>
 
+    <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
     <script>
       feather.replace();
 
